@@ -24,6 +24,30 @@
           "value": "精确记录这条嵌套递推的有界误差与取整偏移猜想。一个取整偏移反例即可否证合取，有界误差分句可以独立研究。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one uses the base value, index two starts the recurrence, and zero is an auxiliary value outside the positive-index claims. The offset set includes both endpoints.",
+        "correspondence": {
+          "conclusion": "The frozen target is the positive conjunction of a uniform real error bound and an integer floor-offset restriction at every positive index.",
+          "correspondence": "The fixed recurrence theorem removes the implementation clamps. Existence and uniqueness identify the quantified root with the source constant.",
+          "definitions": "The entry name fixes the recurrence and its initial value. The formula section identifies the positive cubic root that supplies the linear scale.",
+          "hypotheses": "The sequence is indexed by positive integers. The real scale is positive and solves the specified cubic equation.",
+          "reviewer": "site-review-4IjNep6B8OGngbAw5R7BkZ94d8eHNn5QA0tfkLxdgTc",
+          "scope": "The first comment supplies the full conjunction. The later comment supplies a counterexample, and the formula section supplies the definition of the root.",
+          "source_statement": "The first OEIS A076502 comment asks for both bounded error and the universal floor-offset restriction for Cloitre’s nested sequence."
+        },
+        "dependencies": "The correspondence uses the fixed upstream literal recurrence and positive-root uniqueness. The published historical counterexample is credited to Eiver Rodríguez.",
+        "domains": "Positive integer indices are naturals at least one. The root and error bound are reals, and the offsets and floor values are integers.",
+        "evidence": {
+          "audit_sha256": "7c3a78549d0e7a2fa17a93c1770f97999b49bfcd355b1dc99f876c10e7c12ae3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9e464b54e4a879eb7b62857f3cb03a2f7c039c72cacbe016bc8df627880c433"
+        },
+        "nonvacuity": "The root exists uniquely, the positive-index domain contains one, and the sequence has a total definition with strictly smaller recursive arguments.",
+        "preparer": "site-publication-64b45145849808611bfde7ba37f66f07059c32b1",
+        "reviewer": "site-review-4IjNep6B8OGngbAw5R7BkZ94d8eHNn5QA0tfkLxdgTc",
+        "source_sha256": "b0287cc14973f0dbeaf3c04e6c3e55ae99925f96e3ceb57ea57644e4a73cada5",
+        "target_digest": "530a28c6ae9ce97eba4be63948dde11a0050b78a31d987d93eca54d1f0669461"
+      },
       "source": {
         "authors": [
           "Benoit Cloitre"
@@ -34,7 +58,7 @@
         "revision": "64b45145849808611bfde7ba37f66f07059c32b1",
         "sha256": "b0287cc14973f0dbeaf3c04e6c3e55ae99925f96e3ceb57ea57644e4a73cada5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "530a28c6ae9ce97eba4be63948dde11a0050b78a31d987d93eca54d1f0669461"
     }
   }
