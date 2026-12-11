@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive indexing begins at one. Lean assigns zero to the auxiliary index zero to make the function total.",
+      "clause": "initial-value",
+      "conclusion": "Evaluating the frozen sequence at index one gives the source value one.",
+      "definitions": "The source sets the first term to one, and the second pattern of the natural-valued Lean sequence supplies the same value.",
+      "dependencies": "The fixed upstream sequence has the same base branches. The pointwise equality in the prepared citation relates the two functions.",
+      "hypotheses": "The initial value is part of the sequence definition and is independent of the positive cubic root.",
+      "nonvacuity": "Index one belongs to the positive domain and is an explicit branch of the Lean definition.",
+      "quantifiers": "The initial value fixes one index, the first positive integer.",
+      "scope_and_credit": "The initial value comes from the sequence name in Benoit Cloitre’s OEIS A076502 entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one uses the initial value. For indices from two onward, the differences stay positive, and natural subtraction agrees with the source arithmetic.",
+      "clause": "nested-recurrence",
+      "conclusion": "Both minima select their first arguments, so the Lean sequence obeys the three nested subtractions and evaluations in the source.",
+      "definitions": "The two intermediate indices supply the inner and middle arguments of the three nested sequence evaluations in the source.",
+      "dependencies": "The fixed a_succ theorem removes the two clamps. The pointwise equality transports that identity to the target sequence.",
+      "hypotheses": "The fixed upstream bound on earlier positive terms keeps the recursive arguments positive and strictly below the current index.",
+      "nonvacuity": "The base and the decreasing indices give a total sequence on the positive integers, with the first recurrence step at index two.",
+      "quantifiers": "The recurrence applies at every integer index from two onward, represented by the natural-number successor pattern.",
+      "scope_and_credit": "The nested recurrence is Cloitre’s definition. The minima and the auxiliary zero implement the definition in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero fails the positivity condition and the equation. The positive root lies strictly between zero and one.",
+      "clause": "positive-cubic-root",
+      "conclusion": "The same root is used in both conjuncts of the frozen target, as in the first OEIS comment.",
+      "definitions": "The polynomial in the manuscript is evaluated at the real constant in Lean. Its exponents and coefficients agree.",
+      "dependencies": "The fixed cubic_positiveRoot_existsUnique theorem and its chosen root identify the constant used to specialize the Lean target.",
+      "hypotheses": "The two antecedents require strict positivity and vanishing of the monic cubic with remaining coefficients negative one, two and negative one.",
+      "nonvacuity": "The fixed upstream result proves existence by continuity and opposite endpoint signs, and uniqueness by strict increase.",
+      "quantifiers": "Lean ranges over all real numbers satisfying positivity and the cubic equation. Existence and uniqueness select the single source constant.",
+      "scope_and_credit": "The polynomial and positive root come from A076502 FORMULA. That line also records a separate asymptotic assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included, so any witnessing bound is nonnegative. The auxiliary index zero lies outside the claim.",
+      "clause": "uniform-bounded-error",
+      "conclusion": "The first conjunct requires the same finite real upper bound on the absolute difference at every positive index.",
+      "definitions": "The sequence term and the index are coerced to reals for the absolute difference between the term and the constant times the index.",
+      "dependencies": "This clause uses the fixed sequence, the positive cubic root, and real absolute value.",
+      "hypotheses": "The index ranges over naturals at least one, and the constant satisfies the common positivity and cubic premises.",
+      "nonvacuity": "The root premises have a solution and the index domain contains one. A proposed bound must satisfy every index inequality.",
+      "quantifiers": "One existential real bound precedes the universal quantifier over all positive indices.",
+      "scope_and_credit": "Bounded error is the first part of Cloitre’s original comment. The archived floor counterexample leaves this separate question undecided here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included, and the integer cast on the sequence term keeps negative offsets visible.",
+      "clause": "floor-offset",
+      "conclusion": "The term equals the floor plus zero, one, or two at every positive index. This is the second conjunct.",
+      "definitions": "The floor is taken of the real product. In the integers the difference is an allowed offset exactly when the term equals the floor plus that offset.",
+      "dependencies": "The floor clause uses the fixed recurrence and real cubic root, then integer floor and integer finite-set membership.",
+      "hypotheses": "The index satisfies the same lower bound and the real constant satisfies the same positive-root premises as in the first clause.",
+      "nonvacuity": "The root premises have a solution and the universal clause covers the counterexample at index 1167.",
+      "quantifiers": "For every positive natural index, Lean requires an integer offset belonging to the three fixed choices.",
+      "scope_and_credit": "Cloitre posed this restriction in the first comment. Eiver Rodríguez supplied the counterexample in the later comment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9e464b54e4a879eb7b62857f3cb03a2f7c039c72cacbe016bc8df627880c433",
+  "repository": "lean4human/L4H-20261210-215934-46B0-CloitreA076502BoundedErrorAndFloorOffsets",
+  "reviewer_operation": "site-review-4IjNep6B8OGngbAw5R7BkZ94d8eHNn5QA0tfkLxdgTc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence name and the offset specify the initial value and positive-index recurrence. FORMULA fixes the real positive cubic root. The manuscript and target account for both conjuncts of the first OEIS comment. They require one real bound over all positive indices and allow three integer offsets from the floor. The later comment refutes the second conjunct and hence the conjunction. The asymptotic assertion in FORMULA is a separate statement.",
+  "source_digest": "b0287cc14973f0dbeaf3c04e6c3e55ae99925f96e3ceb57ea57644e4a73cada5",
+  "target_id": "proposition"
+}

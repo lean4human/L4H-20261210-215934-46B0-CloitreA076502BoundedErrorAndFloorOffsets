@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1)=1",
+      "id": "initial-value",
+      "lean_fragment": "  | 1 => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a$ be the OEIS A076502 sequence indexed by the positive integers, given by\n\n$$a(1)=1,\\qquad a(n)=n-a\\bigl(n-a(n-a(n-1))\\bigr)\\quad(n\\ge 2).$$",
+      "id": "nested-recurrence",
+      "lean_fragment": "def cloitreA076502 : ℕ -> ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 =>\n      let i2 := min (n + 2 - cloitreA076502 (n + 1)) (n + 1)\n      let i3 := min (n + 2 - cloitreA076502 i2) (n + 1)\n      n + 2 - cloitreA076502 i3\ntermination_by n => n\ndecreasing_by all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c$ be the unique positive real root of $x^3-x^2+2x-1=0$.",
+      "id": "positive-cubic-root",
+      "lean_fragment": "  ∀ c : ℝ, 0 < c → c ^ 3 - c ^ 2 + 2 * c - 1 = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The error is bounded in absolute value.\n   $$\\exists M\\in\\mathbb R\\;\\forall n\\in\\mathbb Z_{\\ge 1},\\quad |a(n)-cn|\\le M.$$",
+      "id": "uniform-bounded-error",
+      "lean_fragment": "    (∃ M : ℝ, ∀ n : ℕ, 1 ≤ n → |(cloitreA076502 n : ℝ) - c * n| ≤ M) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The floor offset always belongs to the specified three-element set.\n   $$\\forall n\\in\\mathbb Z_{\\ge 1},\\quad a(n)-\\lfloor cn\\rfloor\\in\\{0,1,2\\}.$$",
+      "id": "floor-offset",
+      "lean_fragment": "    (∀ n : ℕ, 1 ≤ n → ∃ j ∈ ({0, 1, 2} : Finset ℤ),\n      (cloitreA076502 n : ℤ) = ⌊c * n⌋ + j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-64b45145849808611bfde7ba37f66f07059c32b1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records both assertions together on every positive integer index. The scale is the unique positive real root of the specified cubic, and the floor offsets are compared as integers.",
+      "credit": "Benoit Cloitre posed the conjunction in OEIS A076502 in 2002. Eiver Rodríguez gave a counterexample to the floor-offset clause in the comment dated 16 September 2026, refuting the conjunction.",
+      "motivation": "Cloitre asked how closely an integer sequence defined by a nested recurrence follows a linear function determined by a positive cubic root. The conjecture asks for a uniform bound on the absolute error and restricts the difference from the floor to zero, one, or two.",
+      "statement": "For the sequence and constant in the assumptions, do both parts of Cloitre’s conjecture hold?\n\n1. The error is bounded in absolute value.\n   $$\\exists M\\in\\mathbb R\\;\\forall n\\in\\mathbb Z_{\\ge 1},\\quad |a(n)-cn|\\le M.$$\n\n2. The floor offset always belongs to the specified three-element set.\n   $$\\forall n\\in\\mathbb Z_{\\ge 1},\\quad a(n)-\\lfloor cn\\rfloor\\in\\{0,1,2\\}.$$",
+      "title": "Cloitre’s bounded-error and floor-offset conjecture for OEIS A076502"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留对所有正整数下标的两个断言及其合取。比例常数取指定三次多项式的唯一正实根，取整偏移在整数中比较。",
+      "credit": "Benoit Cloitre 于 2002 年在 OEIS A076502 提出这两个断言。Eiver Rodríguez 在 2026 年 9 月 16 日的评论给出取整偏移反例，因而否证了整个合取。",
+      "motivation": "Cloitre 询问由嵌套递推定义的整数数列能在多大程度上贴近由三次多项式正根确定的线性函数。原猜想要求绝对误差有统一上界，并且数列项与该线性值向下取整后的差只能取零、一或二。",
+      "statement": "对于下述数列和常数，Cloitre 猜想的两个断言是否同时成立？\n\n1. 误差的绝对值有界。\n   $$\\exists M\\in\\mathbb R\\;\\forall n\\in\\mathbb Z_{\\ge 1},\\quad |a(n)-cn|\\le M.$$\n\n2. 与向下取整值的差总属于给定的三元集合。\n   $$\\forall n\\in\\mathbb Z_{\\ge 1},\\quad a(n)-\\lfloor cn\\rfloor\\in\\{0,1,2\\}.$$",
+      "title": "Cloitre 关于 OEIS A076502 的有界误差与取整偏移猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215934-46B0-CloitreA076502BoundedErrorAndFloorOffsets",
+  "review_scope": {
+    "boundary_cases": "Index one uses the base value, index two starts the recurrence, and zero is an auxiliary value outside the positive-index claims. The offset set includes both endpoints.",
+    "correspondence": {
+      "conclusion": "The frozen target is the positive conjunction of a uniform real error bound and an integer floor-offset restriction at every positive index.",
+      "correspondence": "The fixed recurrence theorem removes the implementation clamps. Existence and uniqueness identify the quantified root with the source constant.",
+      "definitions": "The entry name fixes the recurrence and its initial value. The formula section identifies the positive cubic root that supplies the linear scale.",
+      "hypotheses": "The sequence is indexed by positive integers. The real scale is positive and solves the specified cubic equation.",
+      "reviewer": "site-review-4IjNep6B8OGngbAw5R7BkZ94d8eHNn5QA0tfkLxdgTc",
+      "scope": "The first comment supplies the full conjunction. The later comment supplies a counterexample, and the formula section supplies the definition of the root.",
+      "source_statement": "The first OEIS A076502 comment asks for both bounded error and the universal floor-offset restriction for Cloitre’s nested sequence."
+    },
+    "dependencies": "The correspondence uses the fixed upstream literal recurrence and positive-root uniqueness. The published historical counterexample is credited to Eiver Rodríguez.",
+    "domains": "Positive integer indices are naturals at least one. The root and error bound are reals, and the offsets and floor values are integers.",
+    "nonvacuity": "The root exists uniquely, the positive-index domain contains one, and the sequence has a total definition with strictly smaller recursive arguments.",
+    "preparer": "site-publication-64b45145849808611bfde7ba37f66f07059c32b1",
+    "reviewer": "site-review-4IjNep6B8OGngbAw5R7BkZ94d8eHNn5QA0tfkLxdgTc",
+    "source_sha256": "b0287cc14973f0dbeaf3c04e6c3e55ae99925f96e3ceb57ea57644e4a73cada5",
+    "target_digest": "530a28c6ae9ce97eba4be63948dde11a0050b78a31d987d93eca54d1f0669461"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benoit Cloitre"
+    ],
+    "locator": "OEIS A076502, 8 November 2002, sequence name, first comment in COMMENTS and positive-root specification in FORMULA.",
+    "path": "README.md",
+    "prior_credit": "Benoit Cloitre posed the conjunction in 2002. Eiver Rodríguez gave a counterexample to the floor-offset clause in the OEIS comment dated 16 September 2026.",
+    "revision": "64b45145849808611bfde7ba37f66f07059c32b1",
+    "sha256": "b0287cc14973f0dbeaf3c04e6c3e55ae99925f96e3ceb57ea57644e4a73cada5"
+  },
+  "source_digest": "b0287cc14973f0dbeaf3c04e6c3e55ae99925f96e3ceb57ea57644e4a73cada5",
+  "sources": {
+    "README.md": {
+      "sha256": "b0287cc14973f0dbeaf3c04e6c3e55ae99925f96e3ceb57ea57644e4a73cada5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Topology.Instances.Real.Lemmas\n\ndef cloitreA076502 : ℕ -> ℕ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 =>\n      let i2 := min (n + 2 - cloitreA076502 (n + 1)) (n + 1)\n      let i3 := min (n + 2 - cloitreA076502 i2) (n + 1)\n      n + 2 - cloitreA076502 i3\ntermination_by n => n\ndecreasing_by all_goals omega\n\ndef wishpool_target_prop : Prop :=\n  ∀ c : ℝ, 0 < c → c ^ 3 - c ^ 2 + 2 * c - 1 = 0 →\n    (∃ M : ℝ, ∀ n : ℕ, 1 ≤ n → |(cloitreA076502 n : ℝ) - c * n| ≤ M) ∧\n    (∀ n : ℕ, 1 ≤ n → ∃ j ∈ ({0, 1, 2} : Finset ℤ),\n      (cloitreA076502 n : ℤ) = ⌊c * n⌋ + j)\n",
+    "state": "preparing",
+    "target_digest": "530a28c6ae9ce97eba4be63948dde11a0050b78a31d987d93eca54d1f0669461"
+  },
+  "target_id": "proposition"
+}
